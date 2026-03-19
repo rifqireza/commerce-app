@@ -1,0 +1,14 @@
+# Abaikan file konfigurasi privat
+.env
+
+# Abaikan folder IDE
+.idea/
+.vscode/
+
+# Abaikan file binary hasil compile (jika ada)
+*.exe
+main
+bin/
+
+# Abaikan log
+*.log
