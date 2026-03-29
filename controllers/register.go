@@ -63,7 +63,7 @@ func Register(c *gin.Context) {
 		})
 		return
 	}
-	database.DB.Model(&user).Association("Permissions").Append(&role.Permissions)
+	database.DB.Model(&user).Association("Roles").Append(&role)
 
 	c.JSON(http.StatusOK, structs.SuccessResponse{
 		Success: true,
