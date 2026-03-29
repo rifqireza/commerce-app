@@ -3,8 +3,8 @@ package structs
 type AddressCreateRequest struct {
 	RecipientName string `json:"recipient_name" binding:"required" label:"Nama penerima"`
 	Phone         string `json:"phone" binding:"required" label:"Nomor telepon"`
-	AddressLine1  string `json:"address_line_1" binding:"required" label:"Alamat lengkap"`
-	AddressLine2  string `json:"address_line_2" binding:"required" label:"Detail alamat"`
+	AddressLine1  string `json:"address_line1" binding:"required" label:"Alamat lengkap"`
+	AddressLine2  string `json:"address_line2" binding:"required" label:"Detail alamat"`
 	District      string `json:"district" binding:"required" label:"Kecamatan"`
 	DistrictId    string `json:"district_id" binding:"required" label:"Kecamatan"`
 	City          string `json:"city" binding:"required" label:"Kota/Kabupaten"`

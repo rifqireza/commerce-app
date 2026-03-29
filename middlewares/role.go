@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RoleMiddleware(roleName string) gin.HandlerFunc {
+func Role(roleName string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		username, exists := c.Get("username")
 		if !exists {
@@ -22,8 +22,8 @@ func RoleMiddleware(roleName string) gin.HandlerFunc {
 		var user models.User
 		err := database.DB.
 			Preload("Roles").
-			Where("username=", username).
-			First(&user, username.(string)).Error
+			Where("username = ?", username).
+			First(&user).Error
 
 		if err != nil {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{

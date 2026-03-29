@@ -23,7 +23,7 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		tokenString = strings.TrimPrefix(tokenString, "Bearer")
+		tokenString = strings.TrimPrefix(tokenString, "Bearer ")
 		claims := &jwt.RegisteredClaims{}
 
 		token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
@@ -39,7 +39,6 @@ func AuthMiddleware() gin.HandlerFunc {
 		}
 
 		c.Set("username", claims.Subject)
-
 		c.Next()
 	}
 }

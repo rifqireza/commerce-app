@@ -5,7 +5,12 @@ type ReportRequest struct {
 	EndDate   string `form:"end_date" binding:"required"`
 }
 
-type ReportResponse struct {
+type SalesReportResponse struct {
 	TotalRevenue int64 `json:"total_revenue"`
 	TotalOrders  int64 `json:"total_orders"`
+}
+
+type OrderReportResponse struct {
+	PendingOrders int64 `form:"pending_orders"`
+	PaidOrders    int64 `form:"paid_orders"`
 }

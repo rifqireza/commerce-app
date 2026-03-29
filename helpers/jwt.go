@@ -2,8 +2,11 @@ package helpers
 
 import (
 	"commerce/config"
+	"commerce/database"
+	"commerce/models"
 	"time"
 
+	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -33,4 +36,15 @@ func VerifyToken(tokenString string) (*jwt.Token, error) {
 	})
 
 	return token, err
+}
+
+func GetUserID(c *gin.Context) (uint, error) {
+	username := c.MustGet("username").(string)
+
+	var user models.User
+	if err := database.DB.Where("username = ?", username).First(&user).Error; err != nil {
+		return 0, err
+	}
+
+	return user.Id, nil
 }
